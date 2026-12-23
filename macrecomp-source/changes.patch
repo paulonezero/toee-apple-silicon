@@ -1,0 +1,59 @@
+--- a/windows/runtime/src/win32_mem.c
++++ b/windows/runtime/src/win32_mem.c
+@@ -1,3 +1,4 @@
++/* Modified for the ToEE port: address range of the VirtualAlloc arena, 2026-12-20. See changes.patch. */
+ /* Win32 mem slice: heap and virtual memory, environment strings, code pages
+  * and locale, string comparison and mapping, process and version
+  * information, debug output and the unhandled-exception filter: the 56
+@@ -851,8 +852,8 @@
+  * heap; 0xE0000000 and up hold stacks and fake addresses (guest_call.h,
+  * host_funcs.h). Pages are 4 KB and reservations start on 64 KB boundaries,
+  * as on Windows. */
+-#define VA_BASE 0x02000000u
+-#define VA_END GUEST_HEAP_BASE
++#define VA_BASE 0x12000000u
++#define VA_END 0x1C000000u
+ #define VA_PAGE 0x1000u
+ #define VA_GRAN 0x10000u
+ #define VA_PAGES ((VA_END - VA_BASE) / VA_PAGE)
+--- a/windows/runtime/src/win32_sync.c
++++ b/windows/runtime/src/win32_sync.c
+@@ -1,3 +1,4 @@
++/* Modified for the ToEE port: w32_tib_attach renamed w32_tib_attach_base, 2026-12-20. See changes.patch. */
+ /* Win32 sync slice: threads and the TIB, waitable objects, critical sections,
+  * interlocked operations, TLS slots, time and scheduling (notes/slice_owners.md,
+  * slice "sync"). Contract: runtime/include/win32_thunk.h and
+@@ -537,7 +538,7 @@
+ static uint64_t g_tls_used; /* bit i: slot i allocated */
+ static uint32_t g_fls_callback[TLS_SLOT_COUNT]; /* FlsAlloc callback of slot i, or 0 */
+ 
+-void w32_tib_attach(uint32_t stack_base, uint32_t stack_limit)
++void w32_tib_attach_base(uint32_t stack_base, uint32_t stack_limit)
+ {
+     uint32_t tib = guest_calloc(1, TIB_SIZE);
+     if (tib == 0) {
+--- a/windows/runtime/src/win32_fs.c
++++ b/windows/runtime/src/win32_fs.c
+@@ -1,3 +1,4 @@
++/* Modified for the ToEE port: dir_match renamed dir_match_scan and toee_dir_match.h included, 2026-12-23. See changes.patch. */
+ /* Win32 fs slice: files, directory search, Windows paths, console handles,
+  * the registry values the game reads, shell folders and two shell/dialog
+  * calls (notes/slice_owners.md, slice "fs"). Contract:
+@@ -393,7 +394,7 @@
+ /* Find name in the host folder dir, ignoring case; an exact match wins.
+  * Returns 1 and the real name in out, 0 when absent, -1 when dir is not a
+  * readable folder. */
+-static int dir_match(const char *dir, const char *name, char *out, size_t cap)
++static int dir_match_scan(const char *dir, const char *name, char *out, size_t cap)
+ {
+     DIR *d = opendir(dir);
+     struct dirent *e;
+@@ -413,6 +414,8 @@
+     return found;
+ }
+ 
++#include "toee_dir_match.h"
++
+ /* Follow vp's components down from base. out gets base, the real names
+  * matched and the rest as given. Returns 1 when the whole path exists;
+  * *parent is 1 when the folder holding the last component exists. */

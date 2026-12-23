@@ -103,7 +103,10 @@ arm64 code and joined to new Mac code for graphics (Metal), sound, text, input a
 - **Not included:** the game's artwork, sound, music, videos, maps, scripts, or original program
   files. Setup takes those from your own copy.
 
-This repository holds the download and its documentation, not the source code.
+The app is built on [MacRecomp](https://github.com/itsdunintime104/MacRecomp) by itsdunintime104
+(GPL-3.0), who is not involved in this port. The MacRecomp source used in the app, with the changes
+made to it, is in [macrecomp-source/](macrecomp-source/). The rest of the port's source is not
+published here.
 
 ## Legal
 
@@ -118,5 +121,5 @@ Provided as is, without warranty. Licences: [LICENSING.md](LICENSING.md).
 
 ## Thanks
 
-Troika Games for the original, and the Circle of Eight and Temple+ teams for years of work
-keeping it alive. Please [buy the game](https://www.gog.com/).
+Troika Games for the original, the Circle of Eight and Temple+ teams for years of work keeping it
+alive, and itsdunintime104 for MacRecomp, which made this port possible. Please [buy the game](https://www.gog.com/).

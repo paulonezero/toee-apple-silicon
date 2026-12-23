@@ -20,7 +20,7 @@ program files.
 | Component | Version | Licence | Text |
 |---|---|---|---|
 | SPIRV-Cross | 1.4.363.0 | Apache-2.0 (or MIT) | `SPIRV-Cross.txt` |
-| MacRecomp runtime (`runtime/src`, `windows/runtime/src`: 16 files) | revision 9950957 | GPL-3.0, by [itsdunintime104](https://github.com/itsdunintime104/MacRecomp), with local changes; see `LICENSING.md` | |
+| MacRecomp runtime (`runtime/src`, `windows/runtime/src`: 16 files) | revision 9950957 | GPL-3.0, by [itsdunintime104](https://github.com/itsdunintime104/MacRecomp), three files changed; plus five port files adapted from it. Source: `macrecomp-source/` | `macrecomp-source/COPYING` |
 | dlmalloc (Doug Lea), one file inside the MacRecomp runtime | 2.8.6 | MIT-0 | `dlmalloc.txt` |
 | xboxrecomp: the header `recomp_types.h`, and the code layout its translator writes into every translated function | commit eb0aa1d | MIT, copyright 2026 sp00nz | `xboxrecomp.txt` |
 
