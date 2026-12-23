@@ -1,6 +1,6 @@
 # MacRecomp source used in the app
 
-The source of every part of ToEE Co8.app 0.1.1 that comes from, or is adapted from,
+The source of every part of ToEE Co8.app 0.1.2 that comes from, or is adapted from,
 [MacRecomp](https://github.com/itsdunintime104/MacRecomp) by itsdunintime104, revision
 `9950957421eb5d576f06fc2bb2530134b460b3da`. Licence: GPL-3.0, text in [COPYING](COPYING). Files that
 name another author or licence keep it (`dlmalloc.c`: Doug Lea, MIT-0; `recomp_types.h`: sp00nz, MIT).

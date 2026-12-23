@@ -17,7 +17,7 @@ without it.
 
 ## Status
 
-Early, version 0.1.1. The game starts, plays its videos and sound, and saves and loads. It has
+Early, version 0.1.2. The game starts, plays its videos and sound, and saves and loads. It has
 not been played from start to finish. **Save often.**
 
 ## What you need
@@ -33,7 +33,7 @@ Steam copies, other GOG versions, the vanilla module and other mods are not supp
 
 ## Install
 
-1. Download `ToEE-Co8-0.1.1-macos-arm64.zip` from
+1. Download `ToEE-Co8-0.1.2-macos-arm64.zip` from
    [Releases](../../releases/latest) and unzip it.
 2. Move `ToEE Co8.app` to Applications and open it.
 3. macOS says **"ToEE Co8" Not Opened**, because the app has no Apple Developer ID signature.
@@ -48,7 +48,7 @@ After that, open it like any other app.
 
 To check your download, compare the output of this with the `.sha256` file in the release:
 
-    shasum -a 256 ToEE-Co8-0.1.1-macos-arm64.zip
+    shasum -a 256 ToEE-Co8-0.1.2-macos-arm64.zip
 
 ## Playing
 
