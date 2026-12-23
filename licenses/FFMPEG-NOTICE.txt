@@ -1,0 +1,12 @@
+This software uses libraries from the FFmpeg project (https://ffmpeg.org), version 9.1,
+licensed under the GNU Lesser General Public License, version 2.1 or later. The licence text is
+in COPYING.LGPLv2.1 beside this file.
+
+The libraries (libavutil, libavcodec, libavformat) are unmodified FFmpeg, built with only the
+Bink demuxer and the Bink video and audio decoders:
+
+  ./configure --prefix=/usr/local/toee-ffmpeg --disable-everything --disable-programs --disable-doc --disable-autodetect --disable-network --disable-avdevice --disable-avfilter --disable-swscale --disable-swresample --enable-shared --disable-static --enable-pic --enable-demuxer=bink --enable-decoder=bink --enable-decoder=binkaudio_dct --enable-decoder=binkaudio_rdft --enable-protocol=file --arch=arm64 --cc=clang --extra-cflags=-mmacosx-version-min=13.0 --extra-ldflags=-mmacosx-version-min=13.0 --install-name-dir=@loader_path
+
+They are separate files loaded at run time; you may replace them with your own build of the same
+FFmpeg major version. The FFmpeg source for this version is available from
+https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz and on request from the distributor of this app.
